@@ -1,8 +1,8 @@
 import { PORTFOLIO_DATA } from './portfolio-data.js';
 
 const FRAME_COUNT = 96;
-const LERP_SPEED = 14;
-const PRELOAD_CONCURRENCY = 6;
+const DESKTOP_LERP_SPEED = 14;
+const TOUCH_LERP_SPEED = 18;
 const SETTLE_EPSILON = 0.0002;
 const COVER_OVERSCAN = 1.14;
 const COVER_SCROLL_ZOOM = 0.08;
@@ -31,7 +31,10 @@ const copyEmailBtn = document.getElementById('copy-email-btn');
 const timelineRails = Array.from(document.querySelectorAll('[data-timeline-rail]'));
 const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
 const hoverPointerQuery = window.matchMedia('(hover: hover)');
+const coarsePointerQuery = window.matchMedia('(pointer: coarse)');
 const supportsPopover = Object.hasOwn(HTMLElement.prototype, 'popover');
+const isMobileDevice = coarsePointerQuery.matches || (navigator.hardwareConcurrency || 8) <= 4;
+const PRELOAD_CONCURRENCY = isMobileDevice ? 3 : 6;
 
 const frames = new Array(FRAME_COUNT);
 
@@ -623,6 +626,18 @@ function updateFrameReadout(frameIndex) {
   }
 }
 
+function warmNearbyFrames(desiredIndex) {
+  if (!isMobileDevice) return;
+  for (let offset = -2; offset <= 4; offset++) {
+    const idx = desiredIndex + offset;
+    const entry = idx >= 0 && idx < FRAME_COUNT ? frames[idx] : null;
+    if (entry?.ready && !entry.decoded && typeof entry.img.decode === 'function') {
+      entry.decoded = true;
+      entry.img.decode().catch(() => {});
+    }
+  }
+}
+
 function renderCurrentFrame(force = false) {
   const desiredIndex = reducedMotionQuery.matches
     ? 0
@@ -631,6 +646,7 @@ function renderCurrentFrame(force = false) {
 
   updateAmbientRing();
   updateFrameReadout(desiredIndex);
+  warmNearbyFrames(desiredIndex);
 
   if (bestIndex === -1) {
     return;
@@ -647,16 +663,23 @@ function renderCurrentFrame(force = false) {
 }
 
 function measureStage() {
-  viewportWidth = videoStage.clientWidth || window.innerWidth;
-  viewportHeight = videoStage.clientHeight || window.innerHeight;
+  const nextWidth = videoStage.clientWidth || window.innerWidth;
+  const nextHeight = videoStage.clientHeight || window.innerHeight;
+  const dpr = Math.min(window.devicePixelRatio || 1, isMobileDevice ? 1.75 : 2);
+  const targetCanvasW = Math.round(nextWidth * dpr);
+  const targetCanvasH = Math.round(nextHeight * dpr);
 
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
-  canvas.width = Math.round(viewportWidth * dpr);
-  canvas.height = Math.round(viewportHeight * dpr);
+  const canvasChanged = canvas.width !== targetCanvasW || canvas.height !== targetCanvasH;
+  viewportWidth = nextWidth;
+  viewportHeight = nextHeight;
 
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  ctx.imageSmoothingEnabled = true;
-  ctx.imageSmoothingQuality = 'high';
+  if (canvasChanged) {
+    canvas.width = targetCanvasW;
+    canvas.height = targetCanvasH;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
+  }
 
   maxScroll = Math.max(1, document.documentElement.scrollHeight - (window.innerHeight || viewportHeight));
 
@@ -665,12 +688,18 @@ function measureStage() {
     currentProgress = targetProgress;
   }
 
-  renderCurrentFrame(true);
+  renderCurrentFrame(canvasChanged);
   updateTimelineRails();
   updateScrollProgressFallback();
 }
 
 function tick(timestamp) {
+  if (document.hidden) {
+    rafId = null;
+    lastTimestamp = 0;
+    return;
+  }
+
   if (!lastTimestamp) {
     lastTimestamp = timestamp;
   }
@@ -687,7 +716,8 @@ function tick(timestamp) {
     return;
   }
 
-  const smoothing = 1 - Math.exp(-LERP_SPEED * dt);
+  const speed = coarsePointerQuery.matches ? TOUCH_LERP_SPEED : DESKTOP_LERP_SPEED;
+  const smoothing = 1 - Math.exp(-speed * dt);
   currentProgress += diff * smoothing;
   renderCurrentFrame();
 
@@ -1152,15 +1182,18 @@ function loadFrame(index) {
     img.decoding = 'async';
 
     img.onload = async () => {
-      try {
-        if (typeof img.decode === 'function') {
+      const shouldEagerDecode = !isMobileDevice || index === 0 || index % 4 === 0;
+      let decoded = false;
+      if (shouldEagerDecode && typeof img.decode === 'function') {
+        try {
           await img.decode();
+          decoded = true;
+        } catch {
+          // Fallback to standard onload image if decode() rejects.
         }
-      } catch {
-        // Fallback to standard onload image if decode() rejects.
       }
 
-      frames[index] = { img, ready: true };
+      frames[index] = { img, ready: true, decoded };
 
       const desiredIndex = reducedMotionQuery.matches
         ? 0
@@ -1239,6 +1272,18 @@ updateScrollProgressFallback();
 
 window.addEventListener('scroll', onScroll, { passive: true });
 window.addEventListener('resize', measureStage, { passive: true });
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden && rafId !== null) {
+    cancelAnimationFrame(rafId);
+    rafId = null;
+    lastTimestamp = 0;
+  } else if (!document.hidden && !reducedMotionQuery.matches) {
+    targetProgress = readScrollProgress();
+    if (Math.abs(targetProgress - currentProgress) > SETTLE_EPSILON) {
+      startLoop();
+    }
+  }
+});
 
 if (typeof ResizeObserver === 'function') {
   const stageResizeObserver = new ResizeObserver(measureStage);
