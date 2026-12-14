@@ -103,10 +103,8 @@ async function handleContactPost(req, res) {
     receivedAt: new Date().toISOString(),
   };
 
-  // Persist locally so submissions are never lost
   await fsp.appendFile(SUBMISSIONS_FILE, `${JSON.stringify(record)}\n`, 'utf8');
 
-  // Optional forwarding via Web3Forms if server env key is configured
   if (WEB3FORMS_ACCESS_KEY) {
     try {
       const forwardRes = await fetch('https://api.web3forms.com/submit', {
@@ -150,8 +148,7 @@ async function handleStatic(req, res) {
     return res.end('Forbidden');
   }
 
-  // Never serve server-side submission logs publicly
-  if (resolved === SUBMISSIONS_FILE || path.basename(resolved) === 'server.js') {
+  if (resolved === SUBMISSIONS_FILE || path.basename(resolved) === 'dev-server.js') {
     res.writeHead(403);
     return res.end('Forbidden');
   }
