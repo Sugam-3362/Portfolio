@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sugam Rauniyar — Software Engineer, Full Stack Developer &amp; AI Enthusiast</title>
+  <meta
+    name="description"
+    content="Portfolio of Sugam Rauniyar — Computer Science Engineer, Full Stack Developer, and AI Enthusiast at VIT Vellore. Explore full-stack platforms, applied ML systems, internships, and technical skills."
+  >
+  <meta name="author" content="Sugam Rauniyar">
+  <meta property="og:title" content="Sugam Rauniyar — Portfolio">
+  <meta
+    property="og:description"
+    content="Engineering ideas into intelligent experiences. Full Stack Development, Applied AI/ML, and Computer Science projects by Sugam Rauniyar."
+  >
+  <meta property="og:type" content="website">
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 36'%3E%3Crect width='32' height='36' rx='6' fill='%23070202'/%3E%3Cpath d='M6 4L22 10.5L6 17V12.2L14.6 10.5L6 8.8V4Z' fill='%23ef481c'/%3E%3Cpath d='M6 14L26 20.5L6 27V22.2L17.8 20.5L6 18.8V14Z' fill='%23ef481c'/%3E%3Cpath d='M6 24L22 30.5L6 35V30.8L14.6 30.5L6 28.6V24Z' fill='%23ef481c'/%3E%3C/svg%3E"
+  >
+
+  <link rel="preload" as="image" href="./frames/frame_0001.png" fetchpriority="high">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  >
+
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #070202;
+      color: #fff;
+    }
+  </style>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a class="brand-logo" href="#home" data-nav-section="home" aria-label="Sugam Rauniyar Home">
+        <img
+          class="brand-avatar"
+          src="./assets/logo-avatar.jpg"
+          alt="Sugam Rauniyar"
+          width="34"
+          height="34"
+        >
+        <span class="brand-wordmark" id="brand-wordmark">PORTFOLIO</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <button
+          class="menu-button"
+          type="button"
+          popovertarget="site-menu"
+          popovertargetaction="toggle"
+          aria-controls="site-menu"
+          aria-label="Toggle navigation menu"
+        >
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="17" x2="20" y2="17" />
+          </svg>
+          <span>Menu</span>
+        </button>
+
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="#home" data-nav-section="home" aria-current="page">Home</a></li>
+          <li><a href="#about" data-nav-section="about">About</a></li>
+          <li><a href="#experience" data-nav-section="experience">Experience</a></li>
+          <li><a href="#projects" data-nav-section="projects">Projects</a></li>
+          <li><a href="#skills" data-nav-section="skills">Skills</a></li>
+          <li><a href="#education" data-nav-section="education">Education</a></li>
+          <li><a href="#contact" data-nav-section="contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="frame-pill" aria-hidden="true">
+        <span class="scroll-cue-dot"></span>
+        <span class="scroll-cue-track"><span class="scroll-cue-fill"></span></span>
+        <span class="scroll-cue-frame" id="scroll-frame-readout">01 / 96</span>
+      </div>
+
+      <button
+        class="btn-cta btn-header"
+        type="button"
+        command="show-modal"
+        commandfor="contact-dialog"
+        data-open-contact
+      >
+        <span>Contact Me</span>
+        <svg class="arrow-icon" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4.5 11.5L11.5 4.5" />
+          <path d="M5.5 4.5H11.5V10.5" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="video-stage" aria-hidden="true">
+    <canvas
+      id="sequence-canvas"
+      role="img"
+      aria-label="Scroll-driven portrait animation background"
+    ></canvas>
+    <div class="stage-atmosphere"></div>
+    <div class="stage-pointer-glow"></div>
+    <div class="hero-ring">
+      <svg class="hero-ring-svg" viewBox="0 0 400 400" width="100%" height="100%">
+        <circle cx="200" cy="200" r="196" fill="none" stroke="rgba(255,118,66,0.22)" stroke-width="1" />
+        <circle cx="200" cy="200" r="168" fill="none" stroke="rgba(255,145,92,0.14)" stroke-width="1" stroke-dasharray="4 8" />
+        <circle cx="200" cy="4" r="3.5" fill="#ff5b2b" />
+        <circle cx="368" cy="200" r="2.8" fill="rgba(255,190,160,0.85)" />
+        <circle cx="81" cy="319" r="2.5" fill="#ef481c" />
+      </svg>
+    </div>
+  </div>
+
+  <main id="main-content">
+    <!-- =======================================================
+         A. HERO SECTION
+         ======================================================= -->
+    <section id="home" class="hero-section" aria-labelledby="hero-title">
+      <div class="hero-shell">
+        <div class="hero-copy">
+          <div class="hero-identity hero-stagger" style="--stagger-delay: 0.05s;">
+            <span class="identity-greeting">Hi, I'm</span>
+            <span class="identity-name">SUGAM RAUNIYAR</span>
+            <span class="identity-role">Computer Science Engineer | Full Stack Developer | AI Enthusiast</span>
+          </div>
+
+          <h1 id="hero-title" class="hero-headline">
+            <span class="headline-line hero-stagger" style="--stagger-delay: 0.14s;">
+              <span class="headline-bold">ENGINEERING</span>
+            </span>
+            <span class="headline-line hero-stagger" style="--stagger-delay: 0.22s;">
+              <span class="headline-bold">IDEAS INTO</span>
+            </span>
+            <span class="headline-line hero-stagger" style="--stagger-delay: 0.30s;">
+              <span class="headline-light">INTELLIGENT EXPERIENCES.</span>
+            </span>
+          </h1>
+
+          <div class="hero-accent-rule hero-stagger" style="--stagger-delay: 0.36s;" aria-hidden="true"></div>
+
+          <p class="hero-subtitle hero-stagger" style="--stagger-delay: 0.42s;">
+            I build modern digital products, intelligent applications, and technology-driven solutions that solve real-world problems.
+          </p>
+
+          <div class="hero-actions hero-stagger" style="--stagger-delay: 0.50s;">
+            <a class="btn-cta btn-hero" href="#projects" data-nav-section="projects">
+              <span>EXPLORE MY WORK</span>
+              <svg class="arrow-icon" viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4.5 11.5L11.5 4.5" />
+                <path d="M5.5 4.5H11.5V10.5" />
+              </svg>
+            </a>
+
+            <a
+              class="btn-ghost"
+              href="./assets/Sugam_Rauniyar_Resume.pdf"
+              download="Sugam_Rauniyar_Resume.pdf"
+            >
+              <span>DOWNLOAD RESUME</span>
+              <svg class="download-icon" viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M8 2.5V10.5" />
+                <path d="M4.5 7.5L8 11L11.5 7.5" />
+                <path d="M3 13.5H13" />
+              </svg>
+            </a>
+
+            <a class="btn-link" href="#contact" data-nav-section="contact">
+              <span>Contact Me</span>
+            </a>
+          </div>
+        </div>
+
+        <aside class="hero-credentials hero-stagger" style="--stagger-delay: 0.35s;" aria-label="Academic and Internship Summary">
+          <a class="cred-block" href="#education" data-nav-section="education">
+            <span class="cred-kicker">COLLEGE</span>
+            <span class="cred-title">VIT Vellore</span>
+            <span class="cred-meta">B.Tech CSE · 2023–27 · CGPA 8.42</span>
+          </a>
+
+          <a class="cred-block" href="#education" data-nav-section="education">
+            <span class="cred-kicker">SCHOOL</span>
+            <span class="cred-title">Kathmandu Model College</span>
+            <span class="cred-meta">12th Grade · 94.75% (2021–23)</span>
+            <span class="cred-title cred-title--spaced">DAV School, Biratnagar</span>
+            <span class="cred-meta">10th Grade · 93.75% (2021)</span>
+          </a>
+
+          <a class="cred-block" href="#experience" data-nav-section="experience">
+            <span class="cred-kicker">INTERNSHIPS</span>
+            <span class="cred-title">Paaila Technologies</span>
+            <span class="cred-meta">Full Stack Intern · May–Jun 2025</span>
+            <span class="cred-title cred-title--spaced">Brand Builder</span>
+            <span class="cred-meta">Python Intern · Jun–Jul 2025</span>
+          </a>
+        </aside>
+
+        <div class="hero-bottom-bar">
+          <div class="hero-cards hero-stagger" style="--stagger-delay: 0.45s;" id="hero-cards" aria-label="Verified Academic &amp; ML Highlights">
+            <article class="stat-card stat-card--dark">
+              <svg class="stat-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="16 18 22 12 16 6" />
+                <polyline points="8 6 2 12 8 18" />
+              </svg>
+              <div class="stat-copy">
+                <span class="stat-number-sm">8.42</span>
+                <span class="stat-label-strong">B.TECH CGPA</span>
+                <span class="stat-label-sub">VIT VELLORE</span>
+              </div>
+            </article>
+
+            <a class="stat-card stat-card--accent stat-card--action" href="#contact" data-nav-section="contact" aria-label="Always ready to work — Go to Contact section">
+              <svg class="stat-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="7" width="18" height="13" rx="2" />
+                <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+                <path d="M3 12h18" />
+              </svg>
+              <div class="stat-copy">
+                <span class="stat-cta-title">ALWAYS READY<br>TO WORK</span>
+                <span class="stat-label-sub stat-label-action">LET'S CONNECT &#8599;</span>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         B. ABOUT ME
+         ======================================================= -->
+    <section id="about" class="portfolio-section" aria-labelledby="about-heading">
+      <div class="section-inner">
+        <div class="section-header reveal-item">
+          <p class="section-kicker" id="about-kicker">01 / ABOUT ME</p>
+          <h2 id="about-heading" class="section-title">
+            <span class="headline-bold">CRAFTING CLEAN,</span>
+            <span class="headline-light">INTELLIGENT SOFTWARE.</span>
+          </h2>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-narrative reveal-item">
+            <p class="about-lead" id="about-summary"></p>
+            <p class="about-closing" id="about-closing"></p>
+            <div class="about-meta-row" id="about-meta-row"></div>
+          </div>
+
+          <div class="about-pillars" id="about-pillars"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         C. EXPERIENCE
+         ======================================================= -->
+    <section id="experience" class="portfolio-section portfolio-section--tinted" aria-labelledby="experience-heading">
+      <div class="section-inner">
+        <div class="section-header reveal-item">
+          <p class="section-kicker" id="experience-kicker">02 / EXPERIENCE</p>
+          <h2 id="experience-heading" class="section-title">
+            <span class="headline-bold">INDUSTRY</span>
+            <span class="headline-light">INTERNSHIPS.</span>
+          </h2>
+        </div>
+
+        <div class="timeline-shell" data-timeline-rail>
+          <div class="timeline-track" aria-hidden="true">
+            <div class="timeline-progress"></div>
+          </div>
+          <ol class="timeline-list" id="experience-list"></ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         D. PROJECTS
+         ======================================================= -->
+    <section id="projects" class="portfolio-section" aria-labelledby="projects-heading">
+      <div class="section-inner">
+        <div class="section-header reveal-item">
+          <p class="section-kicker" id="projects-kicker">03 / SELECTED PROJECTS</p>
+          <h2 id="projects-heading" class="section-title">
+            <span class="headline-bold">FEATURED</span>
+            <span class="headline-light">ENGINEERING WORK.</span>
+          </h2>
+        </div>
+
+        <div class="projects-showcase" id="projects-list"></div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         E. TECHNICAL SKILLS
+         ======================================================= -->
+    <section id="skills" class="portfolio-section portfolio-section--tinted" aria-labelledby="skills-heading">
+      <div class="section-inner">
+        <div class="section-header section-header--split section-header--compact reveal-item">
+          <div>
+            <p class="section-kicker" id="skills-kicker">04 / TECHNICAL SKILLS</p>
+            <h2 id="skills-heading" class="section-title">
+              <span class="headline-bold">TOOLS &amp;</span>
+              <span class="headline-light">CAPABILITIES.</span>
+            </h2>
+          </div>
+
+          <div class="skills-filter" id="skills-filter" role="tablist" aria-label="Filter technical skills by category"></div>
+        </div>
+
+        <div class="skills-grid" id="skills-grid"></div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         F. EDUCATION
+         ======================================================= -->
+    <section id="education" class="portfolio-section" aria-labelledby="education-heading">
+      <div class="section-inner">
+        <div class="section-header reveal-item">
+          <p class="section-kicker" id="education-kicker">05 / EDUCATION</p>
+          <h2 id="education-heading" class="section-title">
+            <span class="headline-bold">ACADEMIC</span>
+            <span class="headline-light">FOUNDATION.</span>
+          </h2>
+        </div>
+
+        <div class="timeline-shell" data-timeline-rail>
+          <div class="timeline-track" aria-hidden="true">
+            <div class="timeline-progress"></div>
+          </div>
+          <ol class="timeline-list" id="education-list"></ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         G. CERTIFICATIONS & ACTIVITIES
+         ======================================================= -->
+    <section id="certifications" class="portfolio-section portfolio-section--tinted" aria-labelledby="certifications-heading">
+      <div class="section-inner">
+        <div class="section-header reveal-item">
+          <p class="section-kicker" id="certifications-kicker">06 / CERTIFICATIONS &amp; ACTIVITIES</p>
+          <h2 id="certifications-heading" class="section-title">
+            <span class="headline-bold">CREDENTIALS &amp;</span>
+            <span class="headline-light">LEADERSHIP.</span>
+          </h2>
+        </div>
+
+        <div class="certs-grid" id="certifications-list"></div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         H. CONTACT
+         ======================================================= -->
+    <section id="contact" class="portfolio-section contact-section" aria-labelledby="contact-heading">
+      <div class="section-inner">
+        <div class="section-header reveal-item">
+          <p class="section-kicker">07 / CONTACT</p>
+          <h2 id="contact-heading" class="section-title">
+            <span class="headline-bold">LET'S BUILD</span>
+            <span class="headline-light">SOMETHING IMPACTFUL.</span>
+          </h2>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-info reveal-item">
+            <p class="contact-lead">
+              Seeking Software Developer, Full Stack, and Applied AI/ML opportunities. Reach out directly via email, phone, or any verified profile below.
+            </p>
+
+            <div class="contact-channels" id="contact-channels"></div>
+          </div>
+
+          <div class="contact-card showcase-card reveal-item">
+            <h3 class="contact-form-title">Send a Message</h3>
+            <p class="contact-form-note">
+              Send a message directly to my inbox — no external email client required.
+            </p>
+
+            <form id="page-contact-form" class="contact-form" novalidate>
+              <div class="form-grid">
+                <div class="form-field">
+                  <label for="contact-name">Your Name <span aria-hidden="true">*</span></label>
+                  <input
+                    type="text"
+                    id="contact-name"
+                    name="name"
+                    autocomplete="name"
+                    required
+                    minlength="2"
+                    placeholder="Recruiter or collaborator name"
+                    data-error="contact-name-error"
+                  >
+                  <div id="contact-name-error" class="field-error">
+                    <span role="img" aria-label="Error">!</span> Please enter your name (at least 2 characters).
+                  </div>
+                </div>
+
+                <div class="form-field">
+                  <label for="contact-email">Email Address <span aria-hidden="true">*</span></label>
+                  <span id="contact-email-hint" class="field-hint">Format: you@company.com</span>
+                  <input
+                    type="email"
+                    id="contact-email"
+                    name="email"
+                    autocomplete="email"
+                    autocorrect="off"
+                    autocapitalize="none"
+                    spellcheck="false"
+                    required
+                    aria-describedby="contact-email-hint"
+                    placeholder="you@company.com"
+                    data-error="contact-email-error"
+                  >
+                  <div id="contact-email-error" class="field-error">
+                    <span role="img" aria-label="Error">!</span> Enter a valid email address in the format you@company.com.
+                  </div>
+                </div>
+
+                <div class="form-field form-field--full">
+                  <label for="contact-subject">Subject <span aria-hidden="true">*</span></label>
+                  <input
+                    type="text"
+                    id="contact-subject"
+                    name="subject"
+                    required
+                    minlength="3"
+                    placeholder="Software Developer Opportunity / Project Collaboration"
+                    data-error="contact-subject-error"
+                  >
+                  <div id="contact-subject-error" class="field-error">
+                    <span role="img" aria-label="Error">!</span> Please add a brief subject (at least 3 characters).
+                  </div>
+                </div>
+
+                <div class="form-field form-field--full">
+                  <label for="contact-message">Message <span aria-hidden="true">*</span></label>
+                  <textarea
+                    id="contact-message"
+                    name="message"
+                    rows="4"
+                    required
+                    minlength="10"
+                    placeholder="Share role details, team context, or timeline..."
+                    data-error="contact-message-error"
+                  ></textarea>
+                  <div id="contact-message-error" class="field-error">
+                    <span role="img" aria-label="Error">!</span> Please write at least 10 characters in your message.
+                  </div>
+                </div>
+              </div>
+
+              <p id="page-contact-status" class="form-status" role="status" aria-live="polite" hidden></p>
+
+              <div class="contact-form-actions">
+                <button class="btn-cta btn-submit" type="submit" id="contact-submit-btn">
+                  <span>SEND MESSAGE</span>
+                  <svg class="arrow-icon" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M4.5 11.5L11.5 4.5" />
+                    <path d="M5.5 4.5H11.5V10.5" />
+                  </svg>
+                </button>
+                <button class="btn-ghost btn-copy-email" type="button" id="copy-email-btn">
+                  <span>COPY EMAIL</span>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         I. TESTIMONIALS & ENDORSEMENTS
+         ======================================================= -->
+    <section id="testimonials" class="portfolio-section portfolio-section--tinted" aria-labelledby="testimonials-heading">
+      <div class="section-inner">
+        <div class="section-header section-header--split section-header--compact reveal-item">
+          <div>
+            <p class="section-kicker" id="testimonials-kicker">08 / TESTIMONIALS &amp; ENDORSEMENTS</p>
+            <h2 id="testimonials-heading" class="section-title">
+              <span class="headline-bold">TRUSTED</span>
+              <span class="headline-light">COLLABORATION.</span>
+            </h2>
+          </div>
+
+          <a
+            class="btn-ghost"
+            href="https://www.linkedin.com/in/sugam-rauniyar"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span>LINKEDIN RECOMMENDATIONS</span>
+            <svg class="arrow-icon" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4.5 11.5L11.5 4.5" />
+              <path d="M5.5 4.5H11.5V10.5" />
+            </svg>
+          </a>
+        </div>
+
+        <p class="testimonials-note reveal-item" id="testimonials-note"></p>
+        <div class="testimonials-grid" id="testimonials-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p class="footer-copy">&copy; <span id="footer-year">2026</span> Sugam Rauniyar. Built with precision in Vellore, India.</p>
+      <div class="footer-links">
+        <a href="https://github.com/Sugam-3362" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/sugam-rauniyar" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="#home" data-nav-section="home">Back to Top &uarr;</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Quick Contact Modal Dialog (Preserves Native Modal Top-Layer Behavior) -->
+  <dialog id="contact-dialog" class="booking-dialog" closedby="any" aria-labelledby="dialog-contact-title">
+    <div class="dialog-panel">
+      <div class="dialog-header">
+        <div>
+          <p class="dialog-kicker">SUGAM RAUNIYAR</p>
+          <h1 id="dialog-contact-title" class="dialog-title">Get In Touch</h1>
+        </div>
+        <form method="dialog">
+          <button class="dialog-close" type="submit" value="cancel" aria-label="Close contact dialog">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <line x1="6" y1="6" x2="18" y2="18" />
+              <line x1="18" y1="6" x2="6" y2="18" />
+            </svg>
+          </button>
+        </form>
+      </div>
+
+      <p class="dialog-lead">
+        Direct channels for software engineering roles, full-stack projects, and AI/ML collaborations.
+      </p>
+
+      <div class="dialog-quick-links">
+        <a class="quick-link-card" href="mailto:sugamrauniyar3362@gmail.com">
+          <span class="quick-link-label">Email</span>
+          <span class="quick-link-value">sugamrauniyar3362@gmail.com</span>
+        </a>
+        <a class="quick-link-card" href="tel:+917981413166">
+          <span class="quick-link-label">Phone</span>
+          <span class="quick-link-value">+91-7981413166</span>
+        </a>
+        <a class="quick-link-card" href="https://www.linkedin.com/in/sugam-rauniyar" target="_blank" rel="noopener noreferrer">
+          <span class="quick-link-label">LinkedIn</span>
+          <span class="quick-link-value">linkedin.com/in/sugam-rauniyar</span>
+        </a>
+        <a class="quick-link-card" href="https://github.com/Sugam-3362" target="_blank" rel="noopener noreferrer">
+          <span class="quick-link-label">GitHub</span>
+          <span class="quick-link-value">github.com/Sugam-3362</span>
+        </a>
+      </div>
+
+      <div class="dialog-actions">
+        <button class="btn-secondary" type="button" id="dialog-close-btn">Close</button>
+        <a class="btn-ghost" href="./assets/Sugam_Rauniyar_Resume.pdf" download="Sugam_Rauniyar_Resume.pdf">
+          <span>Download Resume</span>
+        </a>
+        <a class="btn-cta btn-submit" href="#contact" id="dialog-goto-form">
+          <span>Write Message</span>
+          <svg class="arrow-icon" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4.5 11.5L11.5 4.5" />
+            <path d="M5.5 4.5H11.5V10.5" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </dialog>
+
+  <script type="module" src="./script.js"></script>
+</body>
+</html>

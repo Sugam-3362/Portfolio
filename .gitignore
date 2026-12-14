@@ -1,0 +1,13 @@
+# Large raw archive (>100MB GitHub file limit; extracted PNGs live in frames/)
+video_frames_24fps_1920x1080_PNG.zip
+
+# Local runtime visitor submissions
+contact-submissions.jsonl
+
+# Local design reference screenshot
+Screenshot 2026-12-14 125623.png
+
+# OS / Editor files
+.DS_Store
+Thumbs.db
+node_modules/
