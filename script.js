@@ -1,4 +1,5 @@
 import { PORTFOLIO_DATA } from './portfolio-data.js';
+import { WEB3FORMS_ACCESS_KEY } from './web3forms-config.js';
 
 const FRAME_COUNT = 96;
 const DESKTOP_LERP_SPEED = 14;
@@ -1068,8 +1069,18 @@ function setupContactForm() {
     });
   }
 
+  let isSubmitting = false;
+
   pageContactForm.addEventListener('submit', async (event) => {
     event.preventDefault();
+    if (isSubmitting) return;
+
+    const honeypot = pageContactForm.querySelector('#contact-botcheck');
+    if (honeypot instanceof HTMLInputElement && honeypot.checked) {
+      pageContactStatus.textContent = 'Submission blocked.';
+      pageContactStatus.hidden = false;
+      return;
+    }
 
     let firstInvalid = null;
     for (const control of controls) {
@@ -1095,53 +1106,56 @@ function setupContactForm() {
     const subject = String(data.get('subject') || '').trim();
     const message = String(data.get('message') || '').trim();
 
+    if (!name || !email || !subject || !message) {
+      pageContactStatus.textContent = 'Please complete all required fields before sending.';
+      pageContactStatus.hidden = false;
+      return;
+    }
+
+    const web3Key = (
+      WEB3FORMS_ACCESS_KEY ||
+      PORTFOLIO_DATA.contactForm?.web3formsAccessKey ||
+      ''
+    ).trim();
+
+    if (!web3Key) {
+      pageContactStatus.textContent = `Contact form access key is not configured yet. Please email ${PORTFOLIO_DATA.profile.email} directly.`;
+      pageContactStatus.hidden = false;
+      return;
+    }
+
     const submitBtn = document.getElementById('contact-submit-btn');
     const submitLabel = submitBtn?.querySelector('span');
+    isSubmitting = true;
     if (submitBtn) submitBtn.disabled = true;
     if (submitLabel) submitLabel.textContent = 'SENDING...';
 
     pageContactStatus.textContent = 'Sending your message...';
     pageContactStatus.hidden = false;
 
-    const web3Key = PORTFOLIO_DATA.contactForm?.web3formsAccessKey?.trim();
-    const apiEndpoint = PORTFOLIO_DATA.contactForm?.endpoint || '/api/contact';
-
     try {
-      let responseOk = false;
-      let statusMessage = '';
+      const res = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          access_key: web3Key,
+          name,
+          email,
+          subject,
+          message,
+          botcheck: false,
+        }),
+      });
 
-      if (web3Key) {
-        const res = await fetch('https://api.web3forms.com/submit', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify({
-            access_key: web3Key,
-            from_name: name,
-            email,
-            subject: `[Portfolio] ${subject}`,
-            message,
-          }),
-        });
-        const result = await res.json();
-        responseOk = Boolean(res.ok && result.success);
-        statusMessage = responseOk
-          ? `Message sent directly to ${PORTFOLIO_DATA.profile.email}. Thank you, ${name}!`
-          : result.message || 'Unable to send via Web3Forms. Please try again.';
-      } else {
-        const res = await fetch(apiEndpoint, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify({ name, email, subject, message }),
-        });
-        const result = await res.json();
-        responseOk = Boolean(res.ok && result.ok);
-        statusMessage = responseOk
-          ? result.message
-          : result.error || 'Unable to submit message.';
+      let result = null;
+      try {
+        result = await res.json();
+      } catch {
+        result = null;
       }
 
-      pageContactStatus.textContent = statusMessage;
-      if (responseOk) {
+      if (res.ok && result?.success === true) {
+        pageContactStatus.textContent = `Message sent directly to ${PORTFOLIO_DATA.profile.email}. Thank you, ${name}!`;
         pageContactForm.reset();
         for (const control of controls) {
           dirtyState.delete(control);
@@ -1149,10 +1163,19 @@ function setupContactForm() {
           control.classList.remove('user-invalid-fallback', 'user-valid-fallback');
           linkError(control, false);
         }
+      } else {
+        const apiError =
+          (typeof result?.message === 'string' && result.message.trim()) ||
+          `Request failed (HTTP ${res.status}).`;
+        pageContactStatus.textContent = apiError;
       }
-    } catch {
-      pageContactStatus.textContent = `Direct form endpoint is unavailable here. Please email ${PORTFOLIO_DATA.profile.email} or use Copy Email.`;
+    } catch (error) {
+      pageContactStatus.textContent =
+        error instanceof Error && error.message
+          ? `Network error while sending message: ${error.message}`
+          : 'Network error while sending message. Please try again.';
     } finally {
+      isSubmitting = false;
       if (submitBtn) submitBtn.disabled = false;
       if (submitLabel) submitLabel.textContent = 'SEND MESSAGE';
     }

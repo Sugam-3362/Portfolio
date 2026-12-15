@@ -20,10 +20,10 @@ export const PORTFOLIO_DATA = {
   },
 
   contactForm: {
-    // Paste your free key from https://web3forms.com/ for direct email delivery on static hosts (GitHub Pages / Vercel / Netlify).
-    // When empty, submissions post to the local Node server endpoint (/api/contact).
+    // Public Web3Forms access key for direct browser-to-Web3Forms email delivery.
+    // On Vercel, set WEB3FORMS_ACCESS_KEY (or PUBLIC_WEB3FORMS_ACCESS_KEY) in Environment Variables
+    // so `scripts/build-config.mjs` injects it at build time, or paste the key here directly.
     web3formsAccessKey: '',
-    endpoint: '/api/contact',
   },
 
   hero: {

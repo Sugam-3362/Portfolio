@@ -4,6 +4,7 @@
   "type": "module",
   "private": true,
   "scripts": {
-    "start": "node dev-server.js"
+    "start": "node dev-server.js",
+    "build": "node scripts/build-config.mjs"
   }
 }
